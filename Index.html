@@ -374,8 +374,7 @@ footer{padding:32px 64px;border-top:1px solid var(--line);background:var(--bg);d
     </div>
     <div class="hp-wrap">
   <div class="hp-frame">
-    <video autoplay loop muted playsinline>
-      <source src="video/mewaving.mp4" type="video/mp4">
+    <video loop muted playsinline preload="none" poster="Images/me2212.png" data-src="video/mewaving.mp4">
       Your browser does not support the video tag.
     </video>
   </div>
@@ -400,8 +399,8 @@ Today, I focus on <strong>3D art, game development, and interactive digital expe
     </div>
     <div class="about-video rv vis">
       <div class="video-card">
-        <video controls muted playsinline loop preload="metadata" poster="Images/c05e6236-9e53-4939-bb9b-effdee1d3f4f.png">
-          <source src="video/mewaving.mp4" type="video/mp4">
+        <video controls muted playsinline loop preload="none" poster="Images/c05e6236-9e53-4939-bb9b-effdee1d3f4f.png">
+          <source src="video/Capsule Geeks Stories v1 ismail.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
       </div>
@@ -646,8 +645,6 @@ Today, I focus on <strong>3D art, game development, and interactive digital expe
   <div class="ft">Casablanca, Morocco</div>
 </footer>
 
-<script src="https://unpkg.com/three@r170/build/three.min.js"></script>
-
 <script>
 // 3D software carousel using Three.js UMD build
 window.addEventListener('DOMContentLoaded', ()=>{
@@ -770,7 +767,7 @@ window.addEventListener('DOMContentLoaded', ()=>{
 
 
 <script>
-window.addEventListener('load',()=>setTimeout(()=>document.getElementById('ldr').classList.add('out'),2100));
+document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>document.getElementById('ldr').classList.add('out')),{once:true});
 const C=document.getElementById('cur'),CO=document.getElementById('curo');
 let mx=0,my=0,ox=0,oy=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;C.style.left=mx+'px';C.style.top=my+'px'});
@@ -926,7 +923,7 @@ function renderGallery(filter='all'){
     
     card.innerHTML=`
       <div class="gal-img-wrap">
-        <img src="${proj.images[0]}" alt="${proj.title}">
+        <img src="${proj.images[0]}" alt="${proj.title}" loading="lazy" decoding="async">
         ${proj.images.length>1?`<div class="gal-count">${proj.images.length}</div>`:''}
       </div>
       <div class="gal-info">
@@ -1290,8 +1287,16 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 </script>
 <script>
   (function(){
-    var el = document.querySelector('.hp-frame img');
-    if(el) el.src = 'Images/me2212.png';
+    var video = document.querySelector('.hp-frame video');
+    if(!video) return;
+    window.addEventListener('load', function(){
+      var source = document.createElement('source');
+      source.src = video.dataset.src;
+      source.type = 'video/mp4';
+      video.appendChild(source);
+      video.load();
+      video.play().catch(function(){});
+    }, {once:true});
   })();
 </script>
 </body>

@@ -65,13 +65,31 @@ body.hov #curo{width:52px;height:52px;border-color:rgba(203,41,87,.5)}
 .ldr-bar{height:100%;background:var(--accent);animation:lb 2s ease forwards}
 @keyframes lb{from{width:0}to{width:100%}}
 .ldr-s{font-family:var(--fm);font-size:.6rem;letter-spacing:.3em;color:rgba(255,255,255,.3);text-transform:uppercase}
+.cube-logo{position:relative;display:inline-block;width:22px;height:22px;margin-right:10px;perspective:90px;vertical-align:-5px}
+.cube{position:absolute;inset:2px;transform-style:preserve-3d;animation:cube-spin 8s linear infinite}
+.cube,.cube-face{border-radius:0!important}.cube-face{position:absolute;inset:0;border:1px solid var(--accent);background:rgba(203,41,87,.14)}
+.cube-front{transform:translateZ(7px)}
+.cube-back{transform:rotateY(180deg) translateZ(7px)}
+.cube-right{transform:rotateY(90deg) translateZ(7px)}
+.cube-left{transform:rotateY(-90deg) translateZ(7px)}
+.cube-top{transform:rotateX(90deg) translateZ(7px)}
+.cube-bottom{transform:rotateX(-90deg) translateZ(7px)}
+@keyframes cube-spin{from{transform:rotateX(-18deg) rotateY(0deg)}to{transform:rotateX(-18deg) rotateY(360deg)}}
 
 nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 64px;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.02);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
 .n-logo{font-family:var(--ff);font-size:1.3rem;font-weight:700;color:var(--ink);text-decoration:none}
 .n-logo span{color:var(--accent)}
 .n-right{display:flex;align-items:center;gap:36px}
-.n-right a{font-family:var(--fm);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
-.n-right a:hover{color:var(--ink)}
+.n-right a,.project-toggle{font-family:var(--fm);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.n-right a:hover,.project-toggle:hover{color:var(--ink)}
+.project-menu{position:relative}
+.project-toggle{background:transparent;border:none;cursor:pointer;padding:0;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.project-toggle::after{content:'▾';font-size:.75rem;color:var(--accent);transition:transform .2s ease}
+.project-menu.open .project-toggle::after{transform:rotate(180deg)}
+.project-dropdown{position:absolute;top:calc(100% + 18px);left:50%;transform:translate(-50%,-8px);min-width:220px;padding:12px;background:rgba(17,17,17,.96);border:1px solid rgba(203,41,87,.35);box-shadow:0 0 25px rgba(203,41,87,.22),0 18px 40px rgba(0,0,0,.35);border-radius:12px;opacity:0;pointer-events:none;transition:all .25s ease;display:flex;flex-direction:column;gap:4px;backdrop-filter:blur(18px)}
+.project-menu.open .project-dropdown{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.project-dropdown a{display:block;padding:12px 16px;border-radius:8px;color:var(--ink);text-decoration:none;font-family:var(--fm);font-size:.61rem;letter-spacing:.14em;text-transform:uppercase;transition:all .2s ease}
+.project-dropdown a:hover{background:rgba(203,41,87,.08);color:var(--accent);box-shadow:0 0 18px rgba(203,41,87,.18)}
 .n-cta{padding:9px 22px;background:var(--ink);color:var(--bg)!important;font-family:var(--fm);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .2s!important}
 .n-cta:hover{background:var(--accent)!important;color:var(--white)!important}
 .ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer}
@@ -329,7 +347,7 @@ footer{padding:32px 64px;border-top:1px solid var(--line);background:var(--bg);d
 <body>
 
 <div id="ldr">
-  <div class="ldr-i">Ismail<span>.</span></div>
+  <div class="ldr-i"><span class="cube-logo"><span class="cube"><i class="cube-face cube-front"></i><i class="cube-face cube-back"></i><i class="cube-face cube-right"></i><i class="cube-face cube-left"></i><i class="cube-face cube-top"></i><i class="cube-face cube-bottom"></i></span></span>Ismail<span>.</span></div>
   <div class="ldr-track"><div class="ldr-bar"></div></div>
   <div class="ldr-s">Loading portfolio</div>
 </div>
@@ -338,14 +356,22 @@ footer{padding:32px 64px;border-top:1px solid var(--line);background:var(--bg);d
 <div id="curo"></div>
 
 <nav>
-  <a href="#hero" class="n-logo">Ismail<span>.</span></a>
+  <a href="#hero" class="n-logo"><span class="cube-logo"><span class="cube"><i class="cube-face cube-front"></i><i class="cube-face cube-back"></i><i class="cube-face cube-right"></i><i class="cube-face cube-left"></i><i class="cube-face cube-top"></i><i class="cube-face cube-bottom"></i></span></span>Ismail<span>.</span></a>
   <div class="n-right">
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#art">3D Art</a>
+    <div class="project-menu" id="projectMenu">
+      <button class="project-toggle" id="projectToggle" type="button" aria-expanded="false" aria-controls="projectDropdown">Projects</button>
+      <div class="project-dropdown" id="projectDropdown">
+        <a href="3d-art.html">3D Art</a>
+        <a href="2d-art.html">2D Art</a>
+        <a href="gaming.html">Gaming</a>
+        <a href="motion-design.html">Motion Design</a>
+        <a href="graphic-design.html">Graphic Design</a>
+      </div>
+    </div>
     <a href="#experience">Experience</a>
-    <a href="#contact" class="n-cta">Hire Me</a>
+    <a href="hire-me.html" class="n-cta">Hire Me</a>
     <button class="ham" id="ham"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -353,9 +379,13 @@ footer{padding:32px 64px;border-top:1px solid var(--line);background:var(--bg);d
   <a href="#about">About</a>
   <a href="#skills">Skills</a>
   <a href="#projects">Projects</a>
-  <a href="#art">3D Art</a>
+  <a href="3d-art.html">3D Art</a>
+  <a href="2d-art.html">2D Art</a>
+  <a href="gaming.html">Gaming</a>
+  <a href="motion-design.html">Motion Design</a>
+  <a href="graphic-design.html">Graphic Design</a>
   <a href="#experience">Experience</a>
-  <a href="#contact">Contact</a>
+  <a href="hire-me.html">Hire Me</a>
 </div>
 
 <section id="hero">
@@ -368,8 +398,8 @@ footer{padding:32px 64px;border-top:1px solid var(--line);background:var(--bg);d
         
       </div>
       <div class="hero-btns">
-        <a href="#projects" class="btn-f">View Projects</a>
-        <a href="#contact" class="btn-o">Get In Touch</a>
+        <a href="3d-art.html" class="btn-f">View Projects</a>
+        <a href="hire-me.html" class="btn-o">Get In Touch</a>
       </div>
     </div>
     <div class="hp-wrap">
@@ -444,106 +474,6 @@ Today, I focus on <strong>3D art, game development, and interactive digital expe
 </div>
 </section>
 
-
-
-<section id="art">
-  <div class="sh rv"><span class="sn">04</span><div class="sl"></div><h2 class="st">3D Art <b>Gallery</b></h2></div>
-  
-  <div class="art-f rv">
-    <button class="fb on" onclick="filterGallery('all',this)">All</button>
-    <button class="fb" onclick="filterGallery('env',this)">Environments</button>
-    <button class="fb" onclick="filterGallery('char',this)">Characters</button>
-    <button class="fb" onclick="filterGallery('asset',this)">Game Assets</button>
-    <button class="fb" onclick="filterGallery('int',this)">Interior Design</button>
-  </div>
-  
-  <div class="gal-grid" id="galGrid">
-    <!-- Gallery cards will be generated by JavaScript -->
-  </div>
-</section>
-
-<div class="modal-gallery" id="galModal">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeGalleryModal()">×</button>
-    <div class="modal-main">
-      <div class="modal-img-container">
-        <img id="modalMainImg" src="" alt="Gallery image">
-      </div>
-      <div class="modal-info">
-        <div>
-          <div class="modal-cat" id="modalCat"></div>
-          <h3 class="modal-title" id="modalTitle"></h3>
-        </div>
-        <p class="modal-text" id="modalDesc"></p>
-        <div>
-          <div class="modal-meta-label">Tools Used</div>
-          <div class="modal-tools" id="modalTools"></div>
-        </div>
-        <div class="modal-nav">
-          <button class="modal-btn" onclick="prevGalleryImage()">←</button>
-          <div class="modal-counter"><span id="imgCounter">1</span> / <span id="imgTotal">1</span></div>
-          <button class="modal-btn" onclick="nextGalleryImage()">→</button>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-thumbnails" id="galThumbs"></div>
-  </div>
-</div>
-<section id="projects">
-  <div class="sh rv"><span class="sn">03</span><div class="sl"></div><h2 class="st">Featured <b>Projects</b></h2></div>
-  <div class="pj-list">
-    <div class="pj rv">
-      <div class="pj-vis">
-        <img class="pj-img" src="Images/Logo1.png" alt="Aquen Last Hope project image">
-        <div class="pj-badge">Isometric RPG</div>
-      </div>
-      <div class="pj-info">
-        <div class="pj-idx">Project 01</div>
-        <div class="pj-name">Aquen<br>Last Hope</div>
-        <div class="pj-role">Game Designer · 3D Artist · Environment Designer</div>
-        <p class="pj-de">A fantasy RPG where players embody a Water Slime on a journey to become the True Spirit King through strategic combat and flexible skill combinations.</p>
-        <div class="chips"><span class="chip chip-t">Unity</span><span class="chip chip-t">Blender</span><span class="chip chip-t">Figma</span><span class="chip chip-t">GitHub</span><span class="chip chip-t">Photoshop</span><span class="chip chip-t">Aseprite</span></div>
-      </div>
-    </div>
-    <div class="pj rev rv">
-      <div class="pj-info">
-        <div class="pj-idx">Project 02</div>
-        <div class="pj-name">Geeks<br>Hub</div>
-        <div class="pj-role">Game Designer · Producer · Environment Artist</div>
-        <p class="pj-de">A first-person simulation game where players experience student life while balancing assignments, job hunting, and daily responsibilities.</p>
-        <div class="chips"><span class="chip chip-t">Unity</span><span class="chip chip-t">Blender</span><span class="chip chip-t">Figma</span><span class="chip chip-t">GitHub</span><span class="chip chip-t">Photoshop</span><span class="chip chip-t">Aseprite</span></div>
-      </div>
-      <div class="pj-vis">
-        <img class="pj-img" src="Images/geeksHub.png" alt="Geeks Hub project image">
-        <div class="pj-badge">Simulation / Indie</div>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="design">
-  <div class="sh ds-head rv"><span class="sn">06</span><div class="sl"></div><h2 class="st">Logo & UI <b>Design</b></h2></div>
-  <div class="strip-w rv">
-    <div class="strip">
-      <div class="si"><div class="si-ic">🏆</div><div class="si-lb">Hackathon Brand</div></div>
-      <div class="si"><div class="si-ic">🚀</div><div class="si-lb">Startup Logo</div></div>
-      <div class="si"><div class="si-ic">📱</div><div class="si-lb">Mobile UI</div></div>
-      <div class="si"><div class="si-ic">🌐</div><div class="si-lb">Web Interface</div></div>
-      <div class="si"><div class="si-ic">🎯</div><div class="si-lb">Game UI System</div></div>
-      <div class="si"><div class="si-ic">✍️</div><div class="si-lb">Brand Guidelines</div></div>
-      <div class="si"><div class="si-ic">🎨</div><div class="si-lb">Icon Systems</div></div>
-      <div class="si"><div class="si-ic">📊</div><div class="si-lb">Dashboard UI</div></div>
-      <div class="si"><div class="si-ic">🏆</div><div class="si-lb">Hackathon Brand</div></div>
-      <div class="si"><div class="si-ic">🚀</div><div class="si-lb">Startup Logo</div></div>
-      <div class="si"><div class="si-ic">📱</div><div class="si-lb">Mobile UI</div></div>
-      <div class="si"><div class="si-ic">🌐</div><div class="si-lb">Web Interface</div></div>
-      <div class="si"><div class="si-ic">🎯</div><div class="si-lb">Game UI System</div></div>
-      <div class="si"><div class="si-ic">✍️</div><div class="si-lb">Brand Guidelines</div></div>
-      <div class="si"><div class="si-ic">🎨</div><div class="si-lb">Icon Systems</div></div>
-      <div class="si"><div class="si-ic">📊</div><div class="si-lb">Dashboard UI</div></div>
-    </div>
-  </div>
-</section>
-
 <section id="experience">
   <div class="sh rv"><span class="sn">07</span><div class="sl"></div><h2 class="st">Work <b>Experience</b></h2></div>
   <div class="eg">
@@ -598,44 +528,6 @@ Today, I focus on <strong>3D art, game development, and interactive digital expe
     <div class="tli"><div class="tl-dot"></div><div class="tl-yr">2024</div><div class="tl-ti">ALX Data Analytics Bootcamp</div><div class="tl-de">Intensive training in SQL, Python, Power BI, and data storytelling.</div></div>
     <div class="tli"><div class="tl-dot"></div><div class="tl-yr">2025</div><div class="tl-ti">Gaming Development & Design Bootcamp</div><div class="tl-de">Unity, Blender, game design principles, and 3D environment creation.</div></div>
     <div class="tli"><div class="tl-dot"></div><div class="tl-yr">2025 — Present</div><div class="tl-ti">Master's in Big Data & Data Analytics</div><div class="tl-de">Advanced studies in big data ecosystems and analytics strategy.</div></div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="sh rv"><span class="sn">09</span><div class="sl"></div><h2 class="st">Get In <b>Touch</b></h2></div>
-  <div class="cw">
-    <div class="cl rv">
-      <h3>Let's Build<em>Something Great</em></h3>
-      <p>Whether you're looking for a game developer, 3D artist, or data analyst I'm open to exciting opportunities and collaborations. Let's talk.</p>
-      <div class="c-rows">
-        <div class="c-row"><div class="c-ic">✉</div><div><div class="c-lb">Email</div><div class="c-v">maajiismail2000@gmail.com</div></div></div>
-        <div class="c-row"><div class="c-ic">☎</div><div><div class="c-lb">Phone</div><div class="c-v">+212 658 331 637</div></div></div>
-        <div class="c-row"><div class="c-ic">◎</div><div><div class="c-lb">Location</div><div class="c-v">Casablanca, Morocco</div></div></div>
-      </div>
-      <div class="soc-row">
-        <a href="https://www.linkedin.com/in/ismail-maaji-4022b4214/" target="_blank" class="soc" aria-label="LinkedIn">
-          <img src="Images/logos/174857.png" alt="LinkedIn icon">
-        </a>
-        <a href="https://github.com/IsmailMaaji" target="_blank" class="soc" aria-label="GitHub">
-          <img src="Images/logos/25231.png" alt="GitHub icon">
-        </a>
-        <a href="https://www.artstation.com/maajiismail" target="_blank" class="soc" aria-label="ArtStation">
-          <img src="Images/logos/5968657.png" alt="ArtStation icon">
-        </a>
-        <a href="https://ismailmaaji.itch.io/" target="_blank" class="soc" aria-label="Itch.io">
-          <img src="Images/logos/itch-io.png" alt="Itch.io icon">
-        </a>
-      </div>
-    </div>
-    <div class="rv d1">
-      <div class="cf">
-        <div class="fg"><label class="fla">Your Name</label><input type="text" class="fi" placeholder="NAME" id="fn"></div>
-        <div class="fg"><label class="fla">Email Address</label><input type="email" class="fi" placeholder="NAME@studio.com" id="fe"></div>
-        <div class="fg"><label class="fla">Message</label><textarea class="fta" placeholder="Tell me about your project..." id="fm"></textarea></div>
-        <button class="fsub" onclick="send()">Send Message &#8594;</button>
-        <div id="fok">Message sent — I'll get back to you soon.</div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -776,322 +668,26 @@ document.querySelectorAll('a,button,.skc,.pj,.ac,.dc,.ec,.soc,.fb,.pill,.hp-wrap
   el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
   el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
 });
+const projectMenu = document.getElementById('projectMenu');
+const projectToggle = document.getElementById('projectToggle');
+if (projectMenu && projectToggle) {
+  const closeProjectMenu = () => {
+    projectMenu.classList.remove('open');
+    projectToggle.setAttribute('aria-expanded', 'false');
+  };
+  projectToggle.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const isOpen = projectMenu.classList.toggle('open');
+    projectToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  document.addEventListener('click', (event) => {
+    if (!projectMenu.contains(event.target)) closeProjectMenu();
+  });
+}
 window.addEventListener('scroll',()=>{document.getElementById('prog').style.width=(window.scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'});
 document.getElementById('ham').addEventListener('click',()=>document.getElementById('mnav').classList.toggle('open'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.1});
 document.querySelectorAll('.rv,.tli').forEach(el=>io.observe(el));
-
-// 3D Art Gallery Data
-const galleryProjects=[
-  {
-    id:'AICHA Perfume',
-    title:'AICHA Perfume',
-    category:'game assets',
-    categoryKey:'game assets',
-    description:"A fictional Moroccan-inspired 3D perfume advertising concept that reimagines Aïcha as a luxurious rose perfume. I created the bottle design, materials, label, lighting, camera composition, and final promotional visuals in Blender. This unofficial project explores product visualization, branding, 3D rendering, and creative advertising, combining Moroccan-inspired aesthetics with a premium fragrance look.",
-    tools:['Blender','DaVinci Resolve','Photoshop'],
-    images:['Images/blender work/Aicha.png','video/aisha2.mp4']
-  },
-  {
-    id:'ONI cane',
-    title:'ONI',
-    category:'game assets',
-    categoryKey:'game assets',
-    description:"A playful 3D advertising concept that reimagines ONI cleaning products as colorful soda cans. I created the packaging designs, materials, lighting, camera composition, animation, and final promotional visuals in Blender. This unofficial project explores product visualization, branding, motion design, and creative advertising.",
-    tools:['Blender','DaVinci Resolve','Photoshop'],
-    images:['Images/blender work/ONI Tuhmbnail.png','video/Mp4 product animation.mp4']
-  },
-  {
-    id:'Triporteur DOCKER',
-    title:'Triporteur DOCKER',
-    category:'game assets',
-    categoryKey:'game assets',
-    description:"A detailed 3D recreation of a Moroccan Docker triporteur, created in Blender. The project focused on accurate modeling, clean topology, realistic materials, texturing, lighting, and presentation while preserving the authentic design and character of the original vehicle.",
-    tools:['Blender'],
-    images:['Images/blender work/Docker triporteur.png','video/Docker triporteur.mp4']
-  },
-  {
-    id:'Animation',
-    title:'Animation',
-    category:'environments',
-    categoryKey:'env',
-    description:"This render isn't fiction—it's how job hunting feels sometimes. 🌊 ياربي نلقى خدمة.",
-    tools:['Blender'],
-    images:['Images/blender work/oceanimage.png','video/ocean2_dPnse1FJ.mp4']
-  },
-  {
-    id:'Ps5 Controller',
-    title:'Ps5 Controller',
-    category:'game assets',
-    categoryKey:'asset',
-    description:'I explored this idea by creating a concept for a Morocco National Team Edition DualSense Controller, inspired by PlayStation launch campaigns and premium product advertisements.',
-    tools:['Blender'],
-    images:['Images/blender work/ps5controlermaroc.png','Images/blender work/ps5 maroc.png','Images/blender work/ps5.png']
-  },
-{
-    id:'33',
-    title:'33 Docker',
-    category:'game assets',
-    categoryKey:'asset',
-    description:'High-quality 3D model of a modern 50cc scooter with clean topology and realistic details, optimized for rendering, animation, and game developmen',
-    tools:['Blender'],
-    images:['Images/blender work/33 bla texture.png','video/33.mp4']
-  },
-  {
-    id:'LevelDesign',
-    title:'Level Design Project',
-    category:'Environments',
-    categoryKey:'env',
-    description:'Been experimenting with UE5 and this is my first full environment + level design attempt. Really enjoyed the process of building this world and learning along the way, especially lighting, mood, and composition.Still a lot to improve, but I’m happy with how it turned out for a first try.',
-    tools:['Blender','Unreal Engine'],
-    images:['Images/blender work/level design thmbnail.png','video/Timeline 1 (1)_compressed.mp4','Images/blender work/leveldesign1.png','Images/blender work/leveldesign3.png','Images/blender work/leveldesign4.png','Images/blender work/leveldesign5.png','Images/blender work/leveldesign6.png','Images/blender work/leveldesign7 (1).png']
-  },
-  {
-    id:'Spaceship',
-    title:'Sci-Fi Spaceship',
-    category:'Environments',
-    categoryKey:'env',
-    description:'A recent sci-fi project inspired by massive space engineering concepts. I focused on modeling and creating more details to bring this structure to life.',
-    tools:['Blender'],
-    images:['Images/blender work/ChatGPT Image Jun 8, 2026, 10_03_11 PM.png','Images/blender work/0024.png','video/sapce.mp4']
-  },
-  
-  {
-    id:'bimo',
-    title:'BIMO Character',
-    category:'Characters',
-    categoryKey:'char',
-    description:'A captivating character design featuring BIMO with detailed texturing and dynamic posing. Perfect for RPG environments and game design.',
-    tools:['Blender'],
-    images:['Images/blender work/Bimo.png']
-  },
-
-  {
-    id:'weapons',
-    title:'Medieval Weapons',
-    category:'Game Assets',
-    categoryKey:'asset',
-    description:'A collection of meticulously crafted medieval weapons including swords, hammers, and bows. PBR-ready for game engines.',
-    tools:['Blender'],
-    images:['Images/blender work/Untitled.png']
-  },
-  {
-    id:'office',
-    title:'Open Office Design',
-    category:'Environments',
-    categoryKey:'int',
-    description:'A modern interior environment designed for simulation games. Includes detailed furniture and realistic office setup.',
-    tools:['Blender'],
-    images:['Images/blender work/Screenshot 2026-04-20 140201.png','Images/blender work/Screenshot 2026-03-26 164455.png']
-  },
-  {
-    id:'spiritking',
-    title:'Spirit King Boss',
-    category:'Characters',
-    categoryKey:'char',
-    description:'Epic boss character design with intricate armor details and dynamic stance. Designed for challenging combat encounters.',
-    tools:['Blender'],
-    images:['Images/blender work/Screenshot 2026-04-20 141250 - Copy.png']
-  },
-  {
-    id:'waterslime',
-    title:'Water Slime Environment',
-    category:'Game Assets',
-    categoryKey:'env',
-    description:'An aquatic-themed game asset featuring water elements and environmental storytelling. Ready for integration into game worlds.',
-    tools:['Blender','Unity'],
-    images:['Images/blender work/envi of wter slinm.png']
-  },
-  
-];
-
-let currentProjectId=null;
-let currentImageIndex=0;
-
-function renderGallery(filter='all'){
-  const grid=document.getElementById('galGrid');
-  grid.innerHTML='';
-  
-  galleryProjects.forEach((proj,idx)=>{
-    if(filter!=='all'&&proj.categoryKey!==filter)return;
-    
-    const card=document.createElement('div');
-    card.className='gal-card rv vis';
-    if(idx%4===1)card.classList.add('d1');
-    if(idx%4===2)card.classList.add('d2');
-    if(idx%4===3)card.classList.add('d3');
-    
-    card.innerHTML=`
-      <div class="gal-img-wrap">
-        <img src="${proj.images[0]}" alt="${proj.title}" loading="lazy" decoding="async">
-        ${proj.images.length>1?`<div class="gal-count">${proj.images.length}</div>`:''}
-      </div>
-      <div class="gal-info">
-        <div>
-          <h3 class="gal-title">${proj.title}</h3>
-          <p class="gal-desc">${proj.description}</p>
-        </div>
-        <div class="gal-footer">
-          <div class="gal-category">${proj.category}</div>
-          <div class="gal-arrow">→</div>
-        </div>
-      </div>
-    `;
-    
-    card.addEventListener('click',()=>openGalleryModal(proj.id));
-    grid.appendChild(card);
-  });
-}
-
-function openGalleryModal(projectId){
-  currentProjectId=projectId;
-  currentImageIndex=0;
-  const proj=galleryProjects.find(p=>p.id===projectId);
-  if(!proj)return;
-  
-  const container=document.getElementById('modalMainImg')?.parentElement||document.querySelector('.modal-img-container');
-  const media=proj.images[0];
-  const isVideo=/\.(mp4|webm|mov|avi|mkv)$/i.test(media);
-  
-  container.innerHTML='';
-  
-  if(isVideo){
-    const video=document.createElement('video');
-    video.id='modalMainImg';
-    video.controls=true;
-    video.style.width='100%';
-    video.style.height='100%';
-    video.style.objectFit='cover';
-    video.style.display='block';
-    const source=document.createElement('source');
-    source.src=media;
-    source.type='video/mp4';
-    video.appendChild(source);
-    container.appendChild(video);
-  }else{
-    const img=document.createElement('img');
-    img.id='modalMainImg';
-    img.src=media;
-    img.alt='Gallery image';
-    img.style.width='100%';
-    img.style.height='100%';
-    img.style.objectFit='cover';
-    img.style.display='block';
-    container.appendChild(img);
-  }
-  
-  document.getElementById('modalTitle').textContent=proj.title;
-  document.getElementById('modalCat').textContent=proj.category;
-  document.getElementById('modalDesc').textContent=proj.description;
-  
-  const toolsContainer=document.getElementById('modalTools');
-  toolsContainer.innerHTML='';
-  proj.tools.forEach(tool=>{
-    const span=document.createElement('span');
-    span.className='modal-tool';
-    span.textContent=tool;
-    toolsContainer.appendChild(span);
-  });
-  
-  document.getElementById('imgCounter').textContent='1';
-  document.getElementById('imgTotal').textContent=proj.images.length;
-  
-  renderThumbnails(proj);
-  document.getElementById('galModal').classList.add('open');
-}
-
-function renderThumbnails(proj){
-  const thumbContainer=document.getElementById('galThumbs');
-  thumbContainer.innerHTML='';
-  proj.images.forEach((media,idx)=>{
-    const thumb=document.createElement('div');
-    thumb.className='thumb'+(idx===0?' active':'');
-    const isVideo=/\.(mp4|webm|mov|avi|mkv)$/i.test(media);
-    if(isVideo){
-      thumb.innerHTML=`<div class="thumb-empty">🎬</div>`;
-    }else{
-      thumb.innerHTML=`<img class="thumb-img" src="${media}" alt="Thumbnail ${idx+1}">`;
-    }
-    thumb.addEventListener('click',()=>switchImage(idx));
-    thumbContainer.appendChild(thumb);
-  });
-}
-
-function switchImage(idx){
-  const proj=galleryProjects.find(p=>p.id===currentProjectId);
-  if(!proj||idx<0||idx>=proj.images.length)return;
-  
-  currentImageIndex=idx;
-  const container=document.getElementById('modalMainImg').parentElement;
-  const media=proj.images[idx];
-  const isVideo=/\.(mp4|webm|mov|avi|mkv)$/i.test(media);
-  
-  container.innerHTML='';
-  
-  if(isVideo){
-    const video=document.createElement('video');
-    video.id='modalMainImg';
-    video.controls=true;
-    video.style.width='100%';
-    video.style.height='100%';
-    video.style.objectFit='cover';
-    video.style.display='block';
-    const source=document.createElement('source');
-    source.src=media;
-    source.type='video/mp4';
-    video.appendChild(source);
-    container.appendChild(video);
-  }else{
-    const img=document.createElement('img');
-    img.id='modalMainImg';
-    img.src=media;
-    img.alt='Gallery image';
-    img.style.width='100%';
-    img.style.height='100%';
-    img.style.objectFit='cover';
-    img.style.display='block';
-    container.appendChild(img);
-  }
-  
-  document.getElementById('imgCounter').textContent=idx+1;
-  document.querySelectorAll('.thumb').forEach((t,i)=>t.classList.toggle('active',i===idx));
-}
-
-function nextGalleryImage(){
-  const proj=galleryProjects.find(p=>p.id===currentProjectId);
-  if(!proj)return;
-  switchImage((currentImageIndex+1)%proj.images.length);
-}
-
-function prevGalleryImage(){
-  const proj=galleryProjects.find(p=>p.id===currentProjectId);
-  if(!proj)return;
-  switchImage((currentImageIndex-1+proj.images.length)%proj.images.length);
-}
-
-function closeGalleryModal(){
-  document.getElementById('galModal').classList.remove('open');
-}
-
-function filterGallery(cat,btn){
-  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');
-  renderGallery(cat);
-}
-
-document.getElementById('galModal').addEventListener('click',e=>{
-  if(e.target.id==='galModal')closeGalleryModal();
-});
-
-document.addEventListener('keydown',e=>{
-  if(document.getElementById('galModal').classList.contains('open')){
-    if(e.key==='ArrowRight')nextGalleryImage();
-    if(e.key==='ArrowLeft')prevGalleryImage();
-    if(e.key==='Escape')closeGalleryModal();
-  }
-});
-
-renderGallery('all');
 
 function send(){const n=document.getElementById('fn').value,e=document.getElementById('fe').value,m=document.getElementById('fm').value;if(!n||!e||!m){alert('Please fill all fields.');return}window.open('mailto:maajiismail2000@gmail?subject=Portfolio Contact from '+encodeURIComponent(n)+'&body='+encodeURIComponent('From: '+n+'\nEmail: '+e+'\n\n'+m));document.getElementById('fok').style.display='block';document.getElementById('fn').value='';document.getElementById('fe').value='';document.getElementById('fm').value='';setTimeout(()=>document.getElementById('fok').style.display='none',5000)}
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t){t.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('mnav').classList.remove('open')}}));

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hire Me | Ismail Maaji</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500;600&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #000000;
+      --bg2: #111111;
+      --line: #222222;
+      --ink: #ffffff;
+      --muted: #bbbbbb;
+      --accent: #cb2957;
+      --ff: 'Space Grotesk', sans-serif;
+      --fb: 'Inter', sans-serif;
+      --fm: 'JetBrains Mono', monospace;
+    }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--fb); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 80px 24px 120px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 24px; border-bottom: 1px solid var(--line); padding: 18px 0; margin-bottom: 100px; }
+    .brand { color: var(--ink); font-family: var(--ff); font-size: 1.4rem; font-weight: 700; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+    .brand span, h1 span { color: var(--accent); }
+    .cube-logo { position: relative; display: inline-block; width: 22px; height: 22px; margin-right: 10px; perspective: 90px; vertical-align: -5px; }
+    .cube { position: absolute; inset: 2px; transform-style: preserve-3d; animation: cube-spin 8s linear infinite; }
+    .cube, .cube-face { border-radius: 0 !important; } .cube-face { position: absolute; inset: 0; border: 1px solid var(--accent); background: rgba(203,41,87,.14); }
+    .cube-front { transform: translateZ(7px); } .cube-back { transform: rotateY(180deg) translateZ(7px); } .cube-right { transform: rotateY(90deg) translateZ(7px); } .cube-left { transform: rotateY(-90deg) translateZ(7px); } .cube-top { transform: rotateX(90deg) translateZ(7px); } .cube-bottom { transform: rotateX(-90deg) translateZ(7px); }
+    @keyframes cube-spin { from { transform: rotateX(-18deg) rotateY(0deg); } to { transform: rotateX(-18deg) rotateY(360deg); } }
+    .nav { display: flex; gap: 20px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav a { color: var(--muted); font-family: var(--fm); font-size: .66rem; letter-spacing: .18em; text-decoration: none; text-transform: uppercase; }
+    .nav a:hover { color: var(--ink); }
+    .eyebrow { color: var(--accent); font-family: var(--fm); font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { max-width: 700px; font-family: var(--ff); font-size: clamp(3rem, 8vw, 7rem); line-height: .92; letter-spacing: -.04em; margin: 18px 0 24px; }
+    .intro { max-width: 680px; color: var(--muted); font-size: 1.05rem; line-height: 1.8; margin: 0 0 60px; }
+    .hire-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel { background: var(--bg2); border: 1px solid var(--line); padding: 30px; }
+    .panel h2 { font-family: var(--ff); font-size: 1.4rem; margin: 0 0 24px; }
+    .contact-row { border-top: 1px solid var(--line); padding: 18px 0; }
+    .label { color: var(--accent); font-family: var(--fm); font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 7px; }
+    .value { color: var(--ink); line-height: 1.6; }
+    .value a { color: var(--ink); text-decoration: none; }
+    .value a:hover { color: var(--accent); }
+    .socials { display: flex; gap: 8px; margin-top: 24px; }
+    .socials a { width: 44px; height: 44px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; background: #080808; transition: border-color .2s, transform .2s; }
+    .socials a:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .socials img { width: 20px; height: 20px; object-fit: contain; }
+    .field { margin-bottom: 18px; }
+    label { display: block; color: var(--muted); font-family: var(--fm); font-size: .62rem; letter-spacing: .12em; margin-bottom: 8px; text-transform: uppercase; }
+    input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 0; background: #080808; color: var(--ink); font: inherit; padding: 14px; outline: none; }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 150px; resize: vertical; }
+    button { border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; font-family: var(--fm); font-size: .65rem; letter-spacing: .14em; padding: 14px 18px; text-transform: uppercase; }
+    button:hover { background: transparent; }
+    #status { color: #ff9fc0; font-size: .85rem; line-height: 1.5; margin-top: 18px; }
+    @media (max-width: 760px) {
+      .wrap { padding-top: 32px; }
+      .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 72px; }
+      .nav { justify-content: flex-start; }
+      .hire-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="brand" href="index.html"><span class="cube-logo"><span class="cube"><i class="cube-face cube-front"></i><i class="cube-face cube-back"></i><i class="cube-face cube-right"></i><i class="cube-face cube-left"></i><i class="cube-face cube-top"></i><i class="cube-face cube-bottom"></i></span></span>Ismail<span>.</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="3d-art.html">3D Art</a>
+        <a href="2d-art.html">2D Art</a>
+        <a href="gaming.html">Gaming</a>
+        <a href="motion-design.html">Motion Design</a>
+        <a href="graphic-design.html">Graphic Design</a>
+        <a href="hire-me.html">Hire Me</a>
+      </nav>
+    </div>
+
+    <div class="eyebrow">Available for opportunities</div>
+    <h1>Let's build <span>something great.</span></h1>
+    <p class="intro">Whether you're looking for a game developer, 3D artist, or data analyst, I'm open to exciting opportunities and collaborations. Tell me what you are working on and I will get back to you.</p>
+
+    <div class="hire-grid">
+      <section class="panel">
+        <h2>Contact details</h2>
+        <div class="contact-row"><div class="label">Email</div><div class="value"><a href="mailto:maajiismail2000@gmail.com">maajiismail2000@gmail.com</a></div></div>
+        <div class="contact-row"><div class="label">Phone</div><div class="value"><a href="tel:+212658331637">+212 778-777616</a></div></div>
+        <div class="contact-row"><div class="label">Location</div><div class="value">Casablanca, Morocco</div></div>
+        <div class="socials" aria-label="Social links">
+          <a href="https://www.linkedin.com/in/ismail-maaji-4022b4214/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="Images/logos/174857.png" alt="LinkedIn"></a>
+          <a href="https://github.com/IsmailMaaji" target="_blank" rel="noopener" aria-label="GitHub"><img src="Images/logos/25231.png" alt="GitHub"></a>
+          <a href="https://www.artstation.com/maajiismail" target="_blank" rel="noopener" aria-label="ArtStation"><img src="Images/logos/5968657.png" alt="ArtStation"></a>
+          <a href="https://ismailmaaji.itch.io/" target="_blank" rel="noopener" aria-label="Itch.io"><img src="Images/logos/itch-io.png" alt="Itch.io"></a>
+          <a href="https://www.instagram.com/hyper.face7/" target="_blank" rel="noopener" aria-label="Instagram"><img src="Images/pngtree-instagram-icon-instagram-logo-png-image_3584853.png" alt="Instagram"></a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Start a conversation</h2>
+        <form id="hireForm">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" required></div>
+          <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required></div>
+          <div class="field"><label for="message">Project details</label><textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea></div>
+          <button type="submit">Send inquiry &#8594;</button>
+          <div id="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('hireForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent('Portfolio project inquiry from ' + name);
+      const body = encodeURIComponent('From: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      window.location.href = 'mailto:maajiismail2000@gmail.com?subject=' + subject + '&body=' + body;
+      document.getElementById('status').textContent = 'Your email app is opening with the inquiry ready to send.';
+    });
+  </script>
+</body>
+</html>

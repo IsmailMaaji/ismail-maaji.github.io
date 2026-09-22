@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Art | Ismail Maaji</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500;600&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #000000;
+      --bg2: #111111;
+      --line: #222222;
+      --ink: #ffffff;
+      --muted: #bbbbbb;
+      --accent: #cb2957;
+      --white: #ffffff;
+      --ff: 'Space Grotesk', sans-serif;
+      --fb: 'Inter', sans-serif;
+      --fm: 'JetBrains Mono', monospace;
+    }
+    body {
+      margin: 0;
+      font-family: var(--fb);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px 120px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 18px 0;
+      margin-bottom: 56px;
+    }
+    .brand {
+      font-family: var(--ff);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .cube-logo { position: relative; display: inline-block; width: 22px; height: 22px; margin-right: 10px; perspective: 90px; vertical-align: -5px; }
+    .cube { position: absolute; inset: 2px; transform-style: preserve-3d; animation: cube-spin 8s linear infinite; }
+    .cube, .cube-face { border-radius: 0 !important; } .cube-face { position: absolute; inset: 0; border: 1px solid var(--accent); background: rgba(203,41,87,.14); }
+    .cube-front { transform: translateZ(7px); } .cube-back { transform: rotateY(180deg) translateZ(7px); } .cube-right { transform: rotateY(90deg) translateZ(7px); } .cube-left { transform: rotateY(-90deg) translateZ(7px); } .cube-top { transform: rotateX(90deg) translateZ(7px); } .cube-bottom { transform: rotateX(-90deg) translateZ(7px); }
+    @keyframes cube-spin { from { transform: rotateX(-18deg) rotateY(0deg); } to { transform: rotateX(-18deg) rotateY(360deg); } }
+    .nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: var(--fm);
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: var(--ff);
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      margin: 0 0 14px;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+    h1 span { color: var(--accent); }
+    .intro {
+      max-width: 760px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 42px;
+      font-size: 1.02rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 0 25px rgba(203,41,87,.12);
+    }
+    .card h3 {
+      margin-top: 0;
+      font-family: var(--ff);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+    .tag {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 7px 12px;
+      border: 1px solid rgba(203,41,87,.3);
+      background: rgba(203,41,87,.08);
+      color: #ff9fc0;
+      font-family: var(--fm);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="index.html"><span class="cube-logo"><span class="cube"><i class="cube-face cube-front"></i><i class="cube-face cube-back"></i><i class="cube-face cube-right"></i><i class="cube-face cube-left"></i><i class="cube-face cube-top"></i><i class="cube-face cube-bottom"></i></span></span>Ismail<span>.</span></a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="3d-art.html">3D Art</a>
+        <a href="2d-art.html">2D Art</a>
+        <a href="gaming.html">Gaming</a>
+        <a href="motion-design.html">Motion Design</a>
+        <a href="graphic-design.html">Graphic Design</a>
+        <a href="hire-me.html">Hire Me</a>
+      </nav>
+    </div>
+
+    <h1>3D <span>Art</span></h1>
+    <p class="intro">
+      I create stylized, cinematic 3D work focused on form, mood, storytelling, and game-ready presentation. From product visualization and props to environments and key art, every project is built to feel visually believable and emotionally engaging.
+    </p>
+
+  
+
+    <section id="art" style="margin-top:80px;">
+      <div class="sh" style="display:flex;align-items:baseline;gap:18px;margin-bottom:32px;">
+        <span class="sn" style="font-family:var(--fm);font-size:.58rem;letter-spacing:.25em;color:var(--accent)">04</span>
+        <div class="sl" style="flex:1;max-width:60px;height:1px;background:var(--line)"></div>
+        
+      </div>
+
+      <div class="art-f" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;">
+        <button class="fb on" onclick="filterGallery('all',this)" style="padding:7px 18px;background:transparent;border:1px solid var(--line);font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .2s;">All</button>
+        <button class="fb" onclick="filterGallery('env',this)" style="padding:7px 18px;background:transparent;border:1px solid var(--line);font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .2s;">Environments</button>
+        <button class="fb" onclick="filterGallery('char',this)" style="padding:7px 18px;background:transparent;border:1px solid var(--line);font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .2s;">Characters</button>
+        <button class="fb" onclick="filterGallery('asset',this)" style="padding:7px 18px;background:transparent;border:1px solid var(--line);font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .2s;">Game Assets</button>
+        <button class="fb" onclick="filterGallery('product',this)" style="padding:7px 18px;background:transparent;border:1px solid var(--line);font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .2s;">Product Design</button>
+        <button class="fb" onclick="filterGallery('int',this)" style="padding:7px 18px;background:transparent;border:1px solid var(--line);font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .2s;">Interior Design</button>
+      </div>
+
+      <div class="gal-grid" id="galGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;margin-top:40px;"></div>
+    </section>
+
+    <div class="modal-gallery" id="galModal" style="display:none;position:fixed;inset:0;background:rgba(15,14,12,.95);backdrop-filter:blur(10px);z-index:10000;opacity:0;transition:opacity .3s;overflow:auto;">
+      <div class="modal-content" style="position:relative;background:var(--bg);border-radius:8px;max-width:900px;width:90%;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 40px 100px rgba(0,0,0,.3);animation:modal-pop .4s cubic-bezier(.34,1.56,.64,1);margin:50px auto;">
+        <button class="modal-close" onclick="closeGalleryModal()" style="position:absolute;top:20px;right:20px;width:40px;height:40px;background:rgba(203,41,87,.1);border:none;border-radius:50%;cursor:pointer;font-size:1.5rem;color:var(--accent);display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:10001;">×</button>
+        <div class="modal-main" style="display:flex;gap:30px;flex:1;padding:40px;align-items:center;">
+          <div class="modal-img-container" style="flex:1;position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:var(--bg2);border:2px solid var(--line);"></div>
+          <div class="modal-info" style="flex:0 0 280px;display:flex;flex-direction:column;gap:24px;">
+            <div>
+              <div class="modal-cat" id="modalCat" style="font-family:var(--fm);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);"></div>
+              <h3 class="modal-title" id="modalTitle" style="font-family:var(--ff);font-size:2rem;font-weight:800;color:var(--ink);line-height:1.1;margin:0;"></h3>
+            </div>
+            <p class="modal-text" id="modalDesc" style="font-size:.9rem;color:var(--muted);line-height:1.8;margin:0;"></p>
+            <div>
+              <div class="modal-meta-label" style="font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Tools Used</div>
+              <div class="modal-tools" id="modalTools" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+            </div>
+            <div class="modal-nav" style="display:flex;align-items:center;gap:24px;background:rgba(255,255,255,.05);backdrop-filter:blur(10px);padding:16px 24px;border-radius:50px;border:1px solid rgba(255,255,255,.1);margin-top:auto;">
+              <button class="modal-btn" onclick="prevGalleryImage()" style="width:36px;height:36px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.05);color:#fff;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;">←</button>
+              <div class="modal-counter" style="font-family:var(--fm);font-size:.7rem;letter-spacing:.15em;color:#fff;text-transform:uppercase;min-width:60px;text-align:center;"><span id="imgCounter">1</span> / <span id="imgTotal">1</span></div>
+              <button class="modal-btn" onclick="nextGalleryImage()" style="width:36px;height:36px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.05);color:#fff;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-thumbnails" id="galThumbs" style="display:flex;gap:8px;padding:20px 40px;border-top:1px solid var(--line);background:var(--bg2);overflow-x:auto;max-height:120px;"></div>
+      </div>
+    </div>
+
+    <script>
+      const galleryProjects = [
+        {
+          id: 'PIPAS',
+          title: 'PIPAS',
+          category: 'Product Design',
+          categoryKey: 'product',
+          description: 'A short 3D commercial created for Pipas, focused on turning a simple snack product into a playful visual experience. I designed the packaging, materials, lighting, camera composition, animation, and final promotional visuals in Blender. This unofficial project explores product visualization, branding, motion design, and creative advertising.',
+          tools: ['Blender', 'DaVinci Resolve', 'Photoshop', 'After Effects'],
+          images: ['Images/blender work/pipasthmb.png', 'video/main comp.mp4']
+        },
+        {
+          id: 'AICHA Perfume',
+          title: 'AICHA Perfume',
+          category: 'Product Design',
+          categoryKey: 'product',
+          description: 'A fictional Moroccan-inspired 3D perfume advertising concept that reimagines Aïcha as a luxurious rose perfume. I created the bottle design, materials, label, lighting, camera composition, and final promotional visuals in Blender. This unofficial project explores product visualization, branding, 3D rendering, and creative advertising, combining Moroccan-inspired aesthetics with a premium fragrance look.',
+          tools: ['Blender', 'DaVinci Resolve', 'Photoshop'],
+          images: ['Images/blender work/Aicha.png', 'video/aisha2.mp4']
+        },
+        {
+          id: 'ONI cane',
+          title: 'ONI',
+          category: 'Product Design',
+          categoryKey: 'product',
+          description: 'A playful 3D advertising concept that reimagines ONI cleaning products as colorful soda cans. I created the packaging designs, materials, lighting, camera composition, animation, and final promotional visuals in Blender. This unofficial project explores product visualization, branding, motion design, and creative advertising.',
+          tools: ['Blender', 'DaVinci Resolve', 'Photoshop'],
+          images: ['Images/blender work/ONI Tuhmbnail.png', 'video/Mp4 product animation.mp4']
+        },
+        {
+          id: 'Triporteur DOCKER',
+          title: 'Triporteur DOCKER',
+          category: 'Game Assets',
+          categoryKey: 'asset',
+          description: 'A detailed 3D recreation of a Moroccan Docker triporteur, created in Blender. The project focused on accurate modeling, clean topology, realistic materials, texturing, lighting, and presentation while preserving the authentic design and character of the original vehicle.',
+          tools: ['Blender'],
+          images: ['Images/blender work/Docker triporteur.png', 'video/Docker triporteur.mp4']
+        },
+        {
+          id: 'Animation',
+          title: 'Animation',
+          category: 'Environments',
+          categoryKey: 'env',
+          description: 'This render is not fiction — it is how job hunting feels sometimes. 🌊',
+          tools: ['Blender'],
+          images: ['Images/blender work/oceanimage.png', 'video/ocean2_dPnse1FJ.mp4']
+        },
+        {
+          id: 'Ps5 Controller',
+          title: 'Ps5 Controller',
+          category: 'Product Design',
+          categoryKey: 'product',
+          description: 'I explored this idea by creating a concept for a Morocco National Team Edition DualSense Controller, inspired by PlayStation launch campaigns and premium product advertisements.',
+          tools: ['Blender'],
+          images: ['Images/blender work/ps5controlermaroc.png', 'Images/blender work/ps5 maroc.png', 'Images/blender work/ps5.png']
+        },
+        {
+          id: '33',
+          title: '33 Docker',
+          category: 'Game Assets',
+          categoryKey: 'asset',
+          description: 'High-quality 3D model of a modern 50cc scooter with clean topology and realistic details, optimized for rendering, animation, and game development.',
+          tools: ['Blender'],
+          images: ['Images/blender work/33 bla texture.png', 'video/33.mp4']
+        },
+        {
+          id: 'LevelDesign',
+          title: 'Level Design Project',
+          category: 'Environments',
+          categoryKey: 'env',
+          description: 'Been experimenting with UE5 and this is my first full environment + level design attempt. I enjoyed the process of building this world and learning along the way, especially lighting, mood, and composition. Still a lot to improve, but I am happy with how it turned out for a first try.',
+          tools: ['Blender', 'Unreal Engine'],
+          images: ['Images/blender work/level design thmbnail.png', 'video/Timeline 1 (1)_compressed.mp4', 'Images/blender work/leveldesign1.png', 'Images/blender work/leveldesign3.png', 'Images/blender work/leveldesign4.png', 'Images/blender work/leveldesign5.png', 'Images/blender work/leveldesign6.png', 'Images/blender work/leveldesign7 (1).png']
+        },
+        {
+          id: 'Spaceship',
+          title: 'Sci-Fi Spaceship',
+          category: 'Environments',
+          categoryKey: 'env',
+          description: 'A recent sci-fi project inspired by massive space engineering concepts. I focused on modeling and creating more details to bring this structure to life.',
+          tools: ['Blender'],
+          images: ['Images/blender work/ChatGPT Image Jun 8, 2026, 10_03_11 PM.png', 'Images/blender work/0024.png', 'video/sapce.mp4']
+        },
+        {
+          id: 'bimo',
+          title: 'BIMO Character',
+          category: 'Characters',
+          categoryKey: 'char',
+          description: 'A captivating character design featuring BIMO with detailed texturing and dynamic posing. Perfect for RPG environments and game design.',
+          tools: ['Blender'],
+          images: ['Images/blender work/Bimo.png']
+        },
+        {
+          id: 'weapons',
+          title: 'Medieval Weapons',
+          category: 'Game Assets',
+          categoryKey: 'asset',
+          description: 'A collection of meticulously crafted medieval weapons including swords, hammers, and bows. PBR-ready for game engines.',
+          tools: ['Blender'],
+          images: ['Images/blender work/Untitled.png']
+        },
+        {
+          id: 'office',
+          title: 'Open Office Design',
+          category: 'Interior Design',
+          categoryKey: 'int',
+          description: 'A modern interior environment designed for simulation games. Includes detailed furniture and realistic office setup.',
+          tools: ['Blender'],
+          images: ['Images/blender work/Screenshot 2026-04-20 140201.png', 'Images/blender work/Screenshot 2026-03-26 164455.png']
+        },
+        {
+          id: 'spiritking',
+          title: 'Spirit King Boss',
+          category: 'Characters',
+          categoryKey: 'char',
+          description: 'Epic boss character design with intricate armor details and dynamic stance. Designed for challenging combat encounters.',
+          tools: ['Blender'],
+          images: ['Images/blender work/Screenshot 2026-04-20 141250 - Copy.png']
+        },
+        {
+          id: 'waterslime',
+          title: 'Water Slime Environment',
+          category: 'Environments',
+          categoryKey: 'env',
+          description: 'An aquatic-themed game asset featuring water elements and environmental storytelling. Ready for integration into game worlds.',
+          tools: ['Blender', 'Unity'],
+          images: ['Images/blender work/envi of wter slinm.png']
+        }
+      ];
+
+      let currentProjectId = null;
+      let currentImageIndex = 0;
+
+      function renderGallery(filter = 'all') {
+        const grid = document.getElementById('galGrid');
+        if (!grid) return;
+
+        grid.innerHTML = '';
+
+        galleryProjects.forEach((proj) => {
+          if (filter !== 'all' && proj.categoryKey !== filter) return;
+
+          const card = document.createElement('div');
+          card.className = 'gal-card';
+          card.style.background = 'var(--bg2)';
+          card.style.border = '1px solid var(--line)';
+          card.style.borderRadius = '12px';
+          card.style.overflow = 'hidden';
+          card.style.cursor = 'pointer';
+          card.style.transition = 'all .4s cubic-bezier(.25,.46,.45,.94)';
+          card.style.position = 'relative';
+          card.style.display = 'flex';
+          card.style.flexDirection = 'column';
+          card.style.height = '100%';
+          card.innerHTML = `
+            <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg2);">
+              <img src="${proj.images[0]}" alt="${proj.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.25,.46,.45,.94);">
+              ${proj.images.length > 1 ? '<div style="position:absolute;bottom:12px;left:12px;padding:8px 14px;background:rgba(0,0,0,.6);color:#fff;font-family:var(--fm);font-size:.6rem;letter-spacing:.12em;border-radius:6px;display:flex;align-items:center;gap:6px;z-index:10;">🖼</div>' : ''}
+            </div>
+            <div style="padding:24px 20px;flex:1;display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <h3 style="font-family:var(--ff);font-size:1.2rem;font-weight:700;color:var(--ink);line-height:1.2;margin:0;">${proj.title}</h3>
+                <p style="font-size:.85rem;color:var(--muted);line-height:1.6;flex:1;margin:12px 0 0;">${proj.description}</p>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid rgba(203,41,87,.1);margin-top:auto;">
+                <div style="font-family:var(--fm);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);">${proj.category}</div>
+                <div style="font-size:.8rem;color:var(--accent);">→</div>
+              </div>
+            </div>
+          `;
+
+          card.addEventListener('click', () => openGalleryModal(proj.id));
+          grid.appendChild(card);
+        });
+      }
+
+      function openGalleryModal(projectId) {
+        currentProjectId = projectId;
+        currentImageIndex = 0;
+        const proj = galleryProjects.find((p) => p.id === projectId);
+        if (!proj) return;
+
+        const container = document.querySelector('.modal-img-container');
+        if (!container) return;
+
+        const media = proj.images[0];
+        const isVideo = /\.(mp4|webm|mov|avi|mkv)$/i.test(media);
+        container.innerHTML = '';
+
+        if (isVideo) {
+          const video = document.createElement('video');
+          video.id = 'modalMainImg';
+          video.controls = true;
+          video.style.width = '100%';
+          video.style.height = '100%';
+          video.style.objectFit = 'cover';
+          video.style.display = 'block';
+          const source = document.createElement('source');
+          source.src = media;
+          source.type = 'video/mp4';
+          video.appendChild(source);
+          container.appendChild(video);
+        } else {
+          const img = document.createElement('img');
+          img.id = 'modalMainImg';
+          img.src = media;
+          img.alt = 'Gallery image';
+          img.style.width = '100%';
+          img.style.height = '100%';
+          img.style.objectFit = 'cover';
+          img.style.display = 'block';
+          container.appendChild(img);
+        }
+
+        document.getElementById('modalTitle').textContent = proj.title;
+        document.getElementById('modalCat').textContent = proj.category;
+        document.getElementById('modalDesc').textContent = proj.description;
+
+        const toolsContainer = document.getElementById('modalTools');
+        toolsContainer.innerHTML = '';
+        proj.tools.forEach((tool) => {
+          const span = document.createElement('span');
+          span.className = 'modal-tool';
+          span.textContent = tool;
+          span.style.padding = '6px 12px';
+          span.style.background = 'rgba(203,41,87,.1)';
+          span.style.border = '1px solid rgba(203,41,87,.2)';
+          span.style.borderRadius = '4px';
+          span.style.fontFamily = 'var(--fm)';
+          span.style.fontSize = '.55rem';
+          span.style.letterSpacing = '.08em';
+          span.style.color = 'var(--accent)';
+          span.style.textTransform = 'uppercase';
+          toolsContainer.appendChild(span);
+        });
+
+        document.getElementById('imgCounter').textContent = '1';
+        document.getElementById('imgTotal').textContent = String(proj.images.length);
+        renderThumbnails(proj);
+        const modal = document.getElementById('galModal');
+        modal.style.display = 'flex';
+        modal.style.opacity = '1';
+      }
+
+      function renderThumbnails(proj) {
+        const thumbContainer = document.getElementById('galThumbs');
+        if (!thumbContainer) return;
+
+        thumbContainer.innerHTML = '';
+
+        proj.images.forEach((media, idx) => {
+          const thumb = document.createElement('div');
+          thumb.className = 'thumb' + (idx === 0 ? ' active' : '');
+          thumb.style.width = '80px';
+          thumb.style.height = '80px';
+          thumb.style.borderRadius = '12px';
+          thumb.style.overflow = 'hidden';
+          thumb.style.cursor = 'pointer';
+          thumb.style.border = idx === 0 ? '2px solid var(--accent)' : '2px solid transparent';
+          thumb.style.flexShrink = '0';
+
+          const isVideo = /\.(mp4|webm|mov|avi|mkv)$/i.test(media);
+          if (isVideo) {
+            thumb.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--text);font-size:24px;">🎬</div>';
+          } else {
+            thumb.innerHTML = `<img src="${media}" alt="Thumbnail ${idx + 1}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+          }
+
+          thumb.addEventListener('click', () => switchImage(idx));
+          thumbContainer.appendChild(thumb);
+        });
+      }
+
+      function switchImage(idx) {
+        const proj = galleryProjects.find((p) => p.id === currentProjectId);
+        if (!proj || idx < 0 || idx >= proj.images.length) return;
+
+        currentImageIndex = idx;
+        const container = document.querySelector('.modal-img-container');
+        const media = proj.images[idx];
+        const isVideo = /\.(mp4|webm|mov|avi|mkv)$/i.test(media);
+        container.innerHTML = '';
+
+        if (isVideo) {
+          const video = document.createElement('video');
+          video.id = 'modalMainImg';
+          video.controls = true;
+          video.style.width = '100%';
+          video.style.height = '100%';
+          video.style.objectFit = 'cover';
+          video.style.display = 'block';
+          const source = document.createElement('source');
+          source.src = media;
+          source.type = 'video/mp4';
+          video.appendChild(source);
+          container.appendChild(video);
+        } else {
+          const img = document.createElement('img');
+          img.id = 'modalMainImg';
+          img.src = media;
+          img.alt = 'Gallery image';
+          img.style.width = '100%';
+          img.style.height = '100%';
+          img.style.objectFit = 'cover';
+          img.style.display = 'block';
+          container.appendChild(img);
+        }
+
+        document.getElementById('imgCounter').textContent = String(idx + 1);
+        document.querySelectorAll('.thumb').forEach((t, i) => {
+          t.style.border = i === idx ? '2px solid var(--accent)' : '2px solid transparent';
+        });
+      }
+
+      function nextGalleryImage() {
+        const proj = galleryProjects.find((p) => p.id === currentProjectId);
+        if (!proj) return;
+        switchImage((currentImageIndex + 1) % proj.images.length);
+      }
+
+      function prevGalleryImage() {
+        const proj = galleryProjects.find((p) => p.id === currentProjectId);
+        if (!proj) return;
+        switchImage((currentImageIndex - 1 + proj.images.length) % proj.images.length);
+      }
+
+      function closeGalleryModal() {
+        const modal = document.getElementById('galModal');
+        if (!modal) return;
+        modal.style.opacity = '0';
+        setTimeout(() => {
+          modal.style.display = 'none';
+        }, 200);
+      }
+
+      function filterGallery(cat, btn) {
+        document.querySelectorAll('.fb').forEach((b) => b.classList.remove('on'));
+        if (btn) btn.classList.add('on');
+        renderGallery(cat);
+      }
+
+      document.getElementById('galModal').addEventListener('click', (e) => {
+        if (e.target.id === 'galModal') closeGalleryModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('galModal');
+        if (modal && modal.style.display !== 'none' && modal.style.opacity !== '0') {
+          if (e.key === 'ArrowRight') nextGalleryImage();
+          if (e.key === 'ArrowLeft') prevGalleryImage();
+          if (e.key === 'Escape') closeGalleryModal();
+        }
+      });
+
+      renderGallery('all');
+    </script>
+  </div>
+</body>
+</html>

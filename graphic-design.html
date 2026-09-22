@@ -75,47 +75,30 @@
       letter-spacing: -0.04em;
     }
     h1 span { color: var(--accent); }
-    .intro {
-      max-width: 760px;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 42px;
-      font-size: 1.02rem;
-    }
-    .grid {
+    .art-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-top: 24px;
     }
-    .card {
+    .art-item {
       background: var(--bg2);
       border: 1px solid var(--line);
-      padding: 20px;
-      border-radius: 14px;
-      box-shadow: 0 0 25px rgba(203,41,87,.12);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(203,41,87,.08);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card h3 {
-      margin-top: 0;
-      font-family: var(--ff);
-      font-size: 1.2rem;
-      margin-bottom: 10px;
+    .art-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(203,41,87,.45);
     }
-    .card p {
-      color: var(--muted);
-      line-height: 1.7;
-      margin: 0;
-    }
-    .tag {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 7px 12px;
-      border: 1px solid rgba(203,41,87,.3);
-      background: rgba(203,41,87,.08);
-      color: #ff9fc0;
-      font-family: var(--fm);
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+    .art-item img {
+      display: block;
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      background: #141414;
     }
   </style>
 </head>
@@ -135,71 +118,28 @@
     </div>
 
     <h1>Graphic <span>Design</span></h1>
-    <p class="intro">
-      Graphic design is where I shape identity, message, visual rhythm, and clarity. I focus on clean systems, bold contrast, and polish that feels premium while staying easy to understand.
-    </p>
 
-    <div class="grid">
-      <article class="card">
-        <h3>Logo & UI Design</h3>
-        <p>Brand-first visual systems and interface design built around clarity, hierarchy, and memorable identity.</p>
-        <div class="tag">Identity</div>
-      </article>
-      <article class="card">
-        <h3>Brand Systems</h3>
-        <p>Visual identity work including colors, typography, layout, and consistent brand direction.</p>
-        <div class="tag">Brand</div>
-      </article>
-      <article class="card">
-        <h3>Social Creative</h3>
-        <p>Campaign-ready visuals built for digital reach, clarity, and strong first impressions.</p>
-        <div class="tag">Campaign</div>
-      </article>
-      <article class="card">
-        <h3>Packaging Design</h3>
-        <p>Designs that combine form, brand storytelling, and commercial polish into one clean concept.</p>
-        <div class="tag">Packaging</div>
-      </article>
-      <article class="card">
-        <h3>Mobile UI</h3>
-        <p>Readable, polished user interfaces designed for usability, conversion, and a refined visual language.</p>
-        <div class="tag">UI</div>
-      </article>
-      <article class="card">
-        <h3>Web Interface</h3>
-        <p>Layouts and systems crafted for digital products with strong hierarchy, rhythm, and modern aesthetics.</p>
-        <div class="tag">Web</div>
-      </article>
+    <div class="art-gallery">
+      <div class="art-item"><img src="Images/blender work/pills.png" alt="Graphic design project 19" /></div>
+      <div class="art-item"><img src="Images/blender work/last design.png" alt="Graphic design project 18" /></div>
+      <div class="art-item"><img src="Images/blender work/Artboard 1 (2).png" alt="Graphic design project 1" /></div>
+      <div class="art-item"><img src="Images/blender work/Artboard 1 (1).png" alt="Graphic design project 2" /></div>
+      <div class="art-item"><img src="Images/blender work/halowen.jpg" alt="Graphic design project 3" /></div>
+      <div class="art-item"><img src="Images/blender work/608854677_18073059119574278_1917225371004796879_n.jpg" alt="Graphic design project 4" /></div>
+      <div class="art-item"><img src="Images/blender work/617406331_18076024610591521_8324853591533645857_n.jpg" alt="Graphic design project 5" /></div>
+      <div class="art-item"><img src="Images/blender work/619182807_18067181966544230_344505076390019906_n.jpg" alt="Graphic design project 6" /></div>
+      <div class="art-item"><img src="Images/blender work/619407958_18082197821273563_389213065100888638_n (2).jpg" alt="Graphic design project 7" /></div>
+      <div class="art-item"><img src="Images/blender work/621166779_18025899050607067_2789843794547648921_n.jpg" alt="Graphic design project 8" /></div>
+      <div class="art-item"><img src="Images/blender work/621633097_18110865619572008_3982821883006740809_n.jpg" alt="Graphic design project 9" /></div>
+      <div class="art-item"><img src="Images/blender work/624425826_18164328229396539_5472858153079224498_n.jpg" alt="Graphic design project 10" /></div>
+      <div class="art-item"><img src="Images/blender work/624987479_18100791967890468_6990169175037413992_n.jpg" alt="Graphic design project 11" /></div>
+      <div class="art-item"><img src="Images/blender work/626816885_18200681197333173_7070779165683512809_n.jpg" alt="Graphic design project 12" /></div>
+      <div class="art-item"><img src="Images/blender work/627232457_18169886257380854_407657800605429509_n (1).jpg" alt="Graphic design project 13" /></div>
+      <div class="art-item"><img src="Images/blender work/628354819_18382469806156612_7271219735615672260_n.jpg" alt="Graphic design project 14" /></div>
+      <div class="art-item"><img src="Images/blender work/640398119_18561944953053180_2499323830057201989_n.webp" alt="Graphic design project 15" /></div>
+      <div class="art-item"><img src="Images/blender work/650399425_18094444577046651_5641073908193012084_n.webp" alt="Graphic design project 16" /></div>
+      <div class="art-item"><img src="Images/blender work/@glovo_ma.jpg" alt="Graphic design project 17" /></div>
     </div>
-
-    <section id="design" style="margin-top:80px;">
-      <div class="sh" style="display:flex;align-items:baseline;gap:18px;margin-bottom:32px;">
-        <span class="sn" style="font-family:var(--fm);font-size:.58rem;letter-spacing:.25em;color:var(--accent)">06</span>
-        <div class="sl" style="flex:1;max-width:60px;height:1px;background:var(--line)"></div>
-        <h2 class="st" style="font-family:var(--ff);font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:var(--ink);line-height:1;letter-spacing:-.01em;">Logo & UI <b style="color:var(--accent);font-weight:700;">Design</b></h2>
-      </div>
-
-      <div class="strip-w" style="overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);">
-        <div class="strip" style="display:flex;animation:str 30s linear infinite;width:max-content;">
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">🏆</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Hackathon Brand</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">🚀</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Startup Logo</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">📱</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Mobile UI</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">🌐</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Web Interface</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">🎯</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Game UI System</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">✍️</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Brand Guidelines</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">🎨</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Icon Systems</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">📊</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Dashboard UI</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">🏆</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Hackathon Brand</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">🚀</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Startup Logo</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">📱</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Mobile UI</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">🌐</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Web Interface</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">🎯</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Game UI System</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">✍️</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Brand Guidelines</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">🎨</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Icon Systems</div></div>
-          <div class="si" style="width:210px;aspect-ratio:4/3;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;cursor:pointer;"><div style="font-size:2.2rem;">📊</div><div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-align:center;padding:0 14px;">Dashboard UI</div></div>
-        </div>
-      </div>
-    </section>
   </div>
 </body>
 </html>

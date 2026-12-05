@@ -27,7 +27,7 @@
       color: var(--ink);
     }
     .wrap {
-      max-width: 1100px;
+      max-width: 1440px;
       margin: 0 auto;
       padding: 80px 24px 120px;
     }
@@ -82,6 +82,50 @@
       margin-bottom: 42px;
       font-size: 1.02rem;
     }
+    .motion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 8px;
+    }
+    @media (max-width: 1000px) { .motion-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px)  { .motion-grid { grid-template-columns: 1fr; } }
+    .motion-feature {
+      position: relative;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 40px rgba(203,41,87,.15);
+      transition: border-color .35s, box-shadow .35s;
+    }
+    .motion-feature:hover {
+      border-color: rgba(203,41,87,.6);
+      box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(203,41,87,.3);
+    }
+    .motion-feature video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #000;
+    }
+    .motion-label {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 6px 14px;
+      background: rgba(0,0,0,.6);
+      border: 1px solid rgba(203,41,87,.35);
+      border-radius: 6px;
+      font-family: var(--fm);
+      font-size: .58rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      pointer-events: none;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -125,31 +169,61 @@
       <a class="brand" href="index.html"><span class="cube-logo"><span class="cube"><i class="cube-face cube-front"></i><i class="cube-face cube-back"></i><i class="cube-face cube-right"></i><i class="cube-face cube-left"></i><i class="cube-face cube-top"></i><i class="cube-face cube-bottom"></i></span></span>Ismail<span>.</span></a>
       <nav class="nav">
         <a href="index.html">Home</a>
+        <a href="motion-design.html">Motion Design</a>
         <a href="3d-art.html">3D Art</a>
+        <a href="graphic-design.html">Graphic Design</a>
         <a href="2d-art.html">2D Art</a>
         <a href="gaming.html">Gaming</a>
-        <a href="motion-design.html">Motion Design</a>
-        <a href="graphic-design.html">Graphic Design</a>
         <a href="hire-me.html">Hire Me</a>
       </nav>
     </div>
 
     <h1>Motion <span>Design</span></h1>
 
-    <div class="grid">
-      <article class="card">
-        <h3>Product Motion</h3>
-        <div class="tag">Cinematics</div>
-      </article>
-      <article class="card">
-        <h3>Brand Sequences</h3>
-        <div class="tag">Brand</div>
-      </article>
-      <article class="card">
-        <h3>Motion Graphics</h3>
-        <div class="tag">After Effects</div>
-      </article>
+    <div class="motion-grid">
+
+    <div class="motion-feature">
+      <video src="video/main comp.mp4" poster="Images/blender work/pipasthmb.png" muted loop playsinline controls preload="none"></video>
+      <div class="motion-label">PIPAS</div>
     </div>
+
+    <div class="motion-feature">
+      <video src="video/Mp4 product animation.mp4" poster="Images/blender work/ONI Tuhmbnail.png" muted loop playsinline controls preload="none"></video>
+      <div class="motion-label">ONI</div>
+    </div>
+
+    <div class="motion-feature">
+      <video src="video/aisha2.mp4" poster="Images/blender work/Aicha.png" muted loop playsinline controls preload="none"></video>
+      <div class="motion-label">AICHA Perfume</div>
+    </div>
+
+    <div class="motion-feature">
+      <video src="video/Chany 1.mp4" muted loop playsinline controls preload="none"></video>
+      <div class="motion-label">Chany</div>
+    </div>
+
+    <div class="motion-feature">
+      <video src="video/moton-vide.mp4" muted loop playsinline controls preload="none"></video>
+      <div class="motion-label">Motion Reel</div>
+    </div>
+    </div>
+
+    <script>
+      /* Play each video only while it is on screen */
+      (function(){
+        var vids=document.querySelectorAll('.motion-feature video');
+        vids.forEach(function(v){ v.removeAttribute('autoplay'); v.preload='none'; });
+        if(!('IntersectionObserver' in window)){ vids.forEach(function(v){ v.play().catch(function(){}); }); return; }
+        var io=new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            var v=e.target;
+            if(e.isIntersecting){ v.play().catch(function(){}); }
+            else if(!v.paused){ v.pause(); }
+          });
+        },{threshold:0.35});
+        vids.forEach(function(v){ io.observe(v); });
+      })();
+    </script>
   </div>
 </body>
 </html>

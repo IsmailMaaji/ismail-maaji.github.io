@@ -27,7 +27,7 @@
       color: var(--ink);
     }
     .wrap {
-      max-width: 1100px;
+      max-width: 1440px;
       margin: 0 auto;
       padding: 80px 24px 120px;
     }
@@ -105,6 +105,17 @@
       line-height: 1.7;
       margin: 0;
     }
+    /* Gallery cards: lift, glow and zoom the artwork on hover */
+    .gal-card:hover { transform: translateY(-8px); border-color: var(--accent) !important; box-shadow: 0 28px 60px rgba(0,0,0,.6), 0 0 40px rgba(203,41,87,.25); }
+    .gal-media img, .gal-media video { transition: transform .6s cubic-bezier(.25,.46,.45,.94); }
+    .gal-card:hover .gal-media img, .gal-card:hover .gal-media video { transform: scale(1.05); }
+    /* Viewer: big, and shows the whole piece uncropped */
+    .modal-img-container img, .modal-img-container video { object-fit: contain !important; background: #000; }
+    @media (max-width: 860px) {
+      .modal-main { flex-direction: column; padding: 56px 18px 20px !important; }
+      .modal-info { flex: 1 1 auto !important; width: 100%; }
+      .modal-img-container { width: 100%; }
+    }
     .tag {
       display: inline-block;
       margin-top: 18px;
@@ -125,11 +136,11 @@
       <a class="brand" href="index.html"><span class="cube-logo"><span class="cube"><i class="cube-face cube-front"></i><i class="cube-face cube-back"></i><i class="cube-face cube-right"></i><i class="cube-face cube-left"></i><i class="cube-face cube-top"></i><i class="cube-face cube-bottom"></i></span></span>Ismail<span>.</span></a>
       <nav class="nav">
         <a href="index.html">Home</a>
+        <a href="motion-design.html">Motion Design</a>
         <a href="3d-art.html">3D Art</a>
+        <a href="graphic-design.html">Graphic Design</a>
         <a href="2d-art.html">2D Art</a>
         <a href="gaming.html">Gaming</a>
-        <a href="motion-design.html">Motion Design</a>
-        <a href="graphic-design.html">Graphic Design</a>
         <a href="hire-me.html">Hire Me</a>
       </nav>
     </div>
@@ -152,18 +163,19 @@
         <button class="fb" onclick="filterGallery('int',this)" style="padding:7px 18px;background:transparent;border:1px solid var(--line);font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .2s;">Interior Design</button>
       </div>
 
-      <div class="gal-grid" id="galGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;margin-top:40px;"></div>
+      <div class="gal-grid" id="galGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:28px;margin-top:40px;"></div>
     </section>
 
     <div class="modal-gallery" id="galModal" style="display:none;position:fixed;inset:0;background:rgba(15,14,12,.95);backdrop-filter:blur(10px);z-index:10000;opacity:0;transition:opacity .3s;overflow:auto;">
-      <div class="modal-content" style="position:relative;background:var(--bg);border-radius:8px;max-width:900px;width:90%;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 40px 100px rgba(0,0,0,.3);animation:modal-pop .4s cubic-bezier(.34,1.56,.64,1);margin:50px auto;">
+      <div class="modal-content" style="position:relative;background:var(--bg);border-radius:8px;max-width:1440px;width:94%;max-height:none;display:flex;flex-direction:column;box-shadow:0 40px 100px rgba(0,0,0,.3);animation:modal-pop .4s cubic-bezier(.34,1.56,.64,1);margin:3vh auto;">
         <button class="modal-close" onclick="closeGalleryModal()" style="position:absolute;top:20px;right:20px;width:40px;height:40px;background:rgba(203,41,87,.1);border:none;border-radius:50%;cursor:pointer;font-size:1.5rem;color:var(--accent);display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:10001;">×</button>
         <div class="modal-main" style="display:flex;gap:30px;flex:1;padding:40px;align-items:center;">
-          <div class="modal-img-container" style="flex:1;position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:var(--bg2);border:2px solid var(--line);"></div>
+          <div class="modal-img-container" style="flex:1;position:relative;border-radius:8px;overflow:hidden;aspect-ratio:16/9;max-height:78vh;background:#000;border:2px solid var(--line);"></div>
           <div class="modal-info" style="flex:0 0 280px;display:flex;flex-direction:column;gap:24px;">
             <div>
               <div class="modal-cat" id="modalCat" style="font-family:var(--fm);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);"></div>
               <h3 class="modal-title" id="modalTitle" style="font-family:var(--ff);font-size:2rem;font-weight:800;color:var(--ink);line-height:1.1;margin:0;"></h3>
+              <p id="modalDesc" style="margin:14px 0 0;color:var(--muted);font-size:.88rem;line-height:1.7;"></p>
             </div>
             <div>
               <div class="modal-meta-label" style="font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Tools Used</div>
@@ -182,6 +194,15 @@
 
     <script>
       const galleryProjects = [
+        {
+          id: 'Galata',
+          title: 'Galata — TV Show',
+          category: 'Environments',
+          categoryKey: 'env',
+          description: 'Galata is a dark comedy-action cartoon series set in the working-class neighborhoods of Casablanca, made with a team of six. My role: I built the 3D environments, from real street references to the final renders, and designed the pitch presentation. Characters, script and storyboard were created by my teammates.',
+          tools: ['Blender', 'Canva'],
+          images: ['Images/galata/galata-keyart.jpg', 'Images/galata/galata-env-renders.jpg', 'Images/galata/galata-env-process.jpg', 'Images/galata/galata-env-references.jpg', 'Images/galata/galata-cover.jpg', 'Images/galata/galata-concept.jpg']
+        },
        {
           id: 'Loop',
           title: 'Loop',
@@ -191,33 +212,6 @@
           tools: ['Blender', 'After Effects'],
           images: ['video/Comp 2.mp4']
         },  
-      {
-          id: 'PIPAS',
-          title: 'PIPAS',
-          category: 'Product Design',
-          categoryKey: 'product',
-          description: 'A short 3D commercial created for Pipas, focused on turning a simple snack product into a playful visual experience. I designed the packaging, materials, lighting, camera composition, animation, and final promotional visuals in Blender. This unofficial project explores product visualization, branding, motion design, and creative advertising.',
-          tools: ['Blender', 'DaVinci Resolve', 'Photoshop', 'After Effects'],
-          images: ['Images/blender work/pipasthmb.png', 'video/main comp.mp4']
-        },
-        {
-          id: 'AICHA Perfume',
-          title: 'AICHA Perfume',
-          category: 'Product Design',
-          categoryKey: 'product',
-          description: 'A fictional Moroccan-inspired 3D perfume advertising concept that reimagines Aïcha as a luxurious rose perfume. I created the bottle design, materials, label, lighting, camera composition, and final promotional visuals in Blender. This unofficial project explores product visualization, branding, 3D rendering, and creative advertising, combining Moroccan-inspired aesthetics with a premium fragrance look.',
-          tools: ['Blender', 'DaVinci Resolve', 'Photoshop'],
-          images: ['Images/blender work/Aicha.png', 'video/aisha2.mp4']
-        },
-        {
-          id: 'ONI cane',
-          title: 'ONI',
-          category: 'Product Design',
-          categoryKey: 'product',
-          description: 'A playful 3D advertising concept that reimagines ONI cleaning products as colorful soda cans. I created the packaging designs, materials, lighting, camera composition, animation, and final promotional visuals in Blender. This unofficial project explores product visualization, branding, motion design, and creative advertising.',
-          tools: ['Blender', 'DaVinci Resolve', 'Photoshop'],
-          images: ['Images/blender work/ONI Tuhmbnail.png', 'video/Mp4 product animation.mp4']
-        },
         {
           id: 'Triporteur DOCKER',
           title: 'Triporteur DOCKER',
@@ -344,13 +338,15 @@
           card.style.flexDirection = 'column';
           card.style.height = '100%';
           card.innerHTML = `
-            <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg2);">
-              <img src="${proj.images[0]}" alt="${proj.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.25,.46,.45,.94);">
+            <div class="gal-media" style="position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg2);">
+              ${/\.(mp4|webm|mov)$/i.test(proj.images[0])
+                ? `<video src="${proj.images[0]}" autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video>`
+                : `<img src="${proj.images[0]}" alt="${proj.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">`}
               ${proj.images.length > 1 ? '<div style="position:absolute;bottom:12px;left:12px;padding:8px 14px;background:rgba(0,0,0,.6);color:#fff;font-family:var(--fm);font-size:.6rem;letter-spacing:.12em;border-radius:6px;display:flex;align-items:center;gap:6px;z-index:10;">🖼</div>' : ''}
             </div>
             <div style="padding:24px 20px;flex:1;display:flex;flex-direction:column;gap:12px;">
               <div>
-                <h3 style="font-family:var(--ff);font-size:1.2rem;font-weight:700;color:var(--ink);line-height:1.2;margin:0;">${proj.title}</h3>
+                <h3 style="font-family:var(--ff);font-size:1.4rem;font-weight:700;color:var(--ink);line-height:1.2;margin:0;">${proj.title}</h3>
               </div>
               <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid rgba(203,41,87,.1);margin-top:auto;">
                 <div style="font-family:var(--fm);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);">${proj.category}</div>
@@ -404,6 +400,8 @@
 
         document.getElementById('modalTitle').textContent = proj.title;
         document.getElementById('modalCat').textContent = proj.category;
+        const descEl = document.getElementById('modalDesc');
+        if (descEl) { descEl.textContent = proj.description || ''; descEl.style.display = proj.description ? 'block' : 'none'; }
 
         const toolsContainer = document.getElementById('modalTools');
         toolsContainer.innerHTML = '';

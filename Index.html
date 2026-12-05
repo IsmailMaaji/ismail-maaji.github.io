@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -29,23 +29,6 @@
   --fm:'JetBrains Mono',monospace;
   
 }
-.hp-frame {
-  position: relative;
-  overflow: visible; /* allow content to spill out */
-}
-
-.hp-frame video {
-    position: absolute;
-    top: 0;
-    /* padding-top: 10px; */
-    left: 0;
-    width: 100%;
-    height: 120%;
-    object-fit: contain;
-    display: block;
-    background: black;
-}
-
 *,*::before,*::after{border-radius:var(--radius)}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--fb);overflow-x:hidden;cursor:none}
@@ -114,15 +97,31 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 64px;height:68px;d
 .btn-o{padding:14px 32px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-family:var(--fm);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:all .2s;display:inline-block}
 .btn-o:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
 
-.hp-wrap{position:relative;width:360px;flex-shrink:0;padding:14px 0 0 14px}
-.hp-frame{position:relative;width:360px;height:460px;overflow:hidden;background:var(--bg2)}
-.hp-frame img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s cubic-bezier(.25,.46,.45,.94),filter .5s;filter:contrast(1.04)}
-.hp-wrap:hover .hp-frame img{transform:scale(1.04) translateY(-5px);filter:contrast(1.08) brightness(1.02)}
-.hp-border{position:absolute;top:0;left:0;right:14px;bottom:14px;border:1.5px solid var(--accent);pointer-events:none;transition:inset .35s}
-.hp-wrap:hover .hp-border{top:-6px;left:-6px;right:20px;bottom:20px}
-.hp-corner{position:absolute;bottom:0;right:0;width:40px;height:40px;border-bottom:2px solid var(--ink);border-right:2px solid var(--ink);transition:width .35s,height .35s}
-.hp-wrap:hover .hp-corner{width:60px;height:60px}
-.hp-cap{position:absolute;bottom:-24px;left:14px;font-family:var(--fm);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+/* ---- Hanging ID badge ---- */
+.badge-stage{position:relative;width:380px;height:620px;flex-shrink:0;align-self:start;margin-top:-120px;border-radius:0;--bw:260px;--bh:372px}
+.badge-strap{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;border-radius:0}
+.badge-hint{position:absolute;bottom:0;left:0;right:0;text-align:center;font-family:var(--fm);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);pointer-events:none;transition:opacity .6s}
+.badge-hint.gone{opacity:0}
+.badge-card{position:absolute;left:0;top:0;width:var(--bw);height:var(--bh);border-radius:16px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;transform-origin:50% 50%;
+  background:linear-gradient(160deg,#1c1c1f 0%,#121214 55%,#0c0c0d 100%);border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.75),0 0 0 1px rgba(203,41,87,.12),0 0 40px rgba(203,41,87,.12);
+  padding:30px 18px 16px;display:flex;flex-direction:column;overflow:hidden}
+.badge-card.drag{cursor:grabbing}
+.badge-card *{border-radius:0}
+.badge-card::before{content:'';position:absolute;top:10px;left:50%;width:46px;height:8px;margin-left:-23px;border-radius:6px;background:var(--bg);box-shadow:inset 0 1px 3px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.06)}
+.badge-shine{position:absolute;inset:0;pointer-events:none;border-radius:16px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.09) 45%,transparent 60%);background-size:250% 100%;background-position:var(--shine,50%) 0;mix-blend-mode:screen}
+.badge-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--fm);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.badge-top b{font-family:var(--ff);font-size:.85rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:700}
+.badge-top b span{color:var(--accent)}
+.badge-photo{position:relative;flex:1;min-height:0;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.06);
+  background:radial-gradient(120% 80% at 50% 30%,rgba(203,41,87,.45) 0%,rgba(203,41,87,.12) 45%,transparent 75%),linear-gradient(180deg,#26262b 0%,#141416 100%)}
+.badge-photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 4%;display:block;pointer-events:none;-webkit-user-drag:none}
+.badge-photo::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(to top,rgba(12,12,13,.55),transparent 40%)}
+.badge-name{font-family:var(--ff);font-size:1.45rem;font-weight:800;color:var(--ink);line-height:1;margin-top:14px;letter-spacing:-.01em}
+.badge-role{font-family:var(--fm);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-top:7px}
+.badge-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.1)}
+.badge-loc{font-family:var(--fm);font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.badge-code{width:74px;height:18px;opacity:.55;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px)}
 
 .hero-scroll{position:absolute;bottom:40px;left:64px;display:flex;align-items:center;gap:14px;font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .hs-line{width:40px;height:1px;background:var(--line)}
@@ -326,8 +325,9 @@ footer{padding:32px 64px;border-top:1px solid var(--line);background:var(--bg);d
   .ds-head{padding:0 24px}
   #hero{padding:100px 24px 80px}
   .hero-grid{grid-template-columns:1fr;gap:50px}
-  .hp-wrap{width:240px;margin:0 auto}
-  .hp-frame{width:240px;height:300px}
+  .badge-stage{width:300px;height:480px;margin:-40px auto 0;--bw:210px;--bh:300px}
+  .badge-card{padding:26px 14px 12px}
+  .badge-name{font-size:1.2rem}
   .hero-scroll{left:24px}
   .ag,.cw,.eg{grid-template-columns:1fr}
   .about-meta{grid-template-columns:1fr}
@@ -363,11 +363,11 @@ footer{padding:32px 64px;border-top:1px solid var(--line);background:var(--bg);d
     <div class="project-menu" id="projectMenu">
       <button class="project-toggle" id="projectToggle" type="button" aria-expanded="false" aria-controls="projectDropdown">Projects</button>
       <div class="project-dropdown" id="projectDropdown">
+        <a href="motion-design.html">Motion Design</a>
         <a href="3d-art.html">3D Art</a>
+        <a href="graphic-design.html">Graphic Design</a>
         <a href="2d-art.html">2D Art</a>
         <a href="gaming.html">Gaming</a>
-        <a href="motion-design.html">Motion Design</a>
-        <a href="graphic-design.html">Graphic Design</a>
       </div>
     </div>
     <a href="#experience">Experience</a>
@@ -379,11 +379,11 @@ footer{padding:32px 64px;border-top:1px solid var(--line);background:var(--bg);d
   <a href="#about">About</a>
   <a href="#skills">Skills</a>
   <a href="#projects">Projects</a>
+  <a href="motion-design.html">Motion Design</a>
   <a href="3d-art.html">3D Art</a>
+  <a href="graphic-design.html">Graphic Design</a>
   <a href="2d-art.html">2D Art</a>
   <a href="gaming.html">Gaming</a>
-  <a href="motion-design.html">Motion Design</a>
-  <a href="graphic-design.html">Graphic Design</a>
   <a href="#experience">Experience</a>
   <a href="hire-me.html">Hire Me</a>
 </div>
@@ -398,20 +398,28 @@ footer{padding:32px 64px;border-top:1px solid var(--line);background:var(--bg);d
         
       </div>
       <div class="hero-btns">
-        <a href="3d-art.html" class="btn-f">View Projects</a>
+        <a href="motion-design.html" class="btn-f">View Projects</a>
         <a href="hire-me.html" class="btn-o">Get In Touch</a>
       </div>
     </div>
-    <div class="hp-wrap">
-  <div class="hp-frame">
-    <video loop muted playsinline preload="none" poster="Images/me2212.png" data-src="video/mewaving.mp4">
-      Your browser does not support the video tag.
-    </video>
-  </div>
-  <div class="hp-border"></div>
-  <div class="hp-corner"></div>
-  <div class="hp-cap">Morocco · Casablanca</div>
-</div>
+    <div class="badge-stage" id="badgeStage">
+      <svg class="badge-strap" aria-hidden="true">
+        <circle id="strapPin" r="7" fill="#2a2a2e" stroke="#8a8a90" stroke-width="2"/>
+        <path id="strapBack" fill="none" stroke="#7a1733" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="strapFront" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="strapStitch" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="3 4"/>
+        <rect id="strapClip" width="22" height="16" rx="3" fill="#cfcfd4" stroke="#8a8a90"/>
+      </svg>
+      <div class="badge-card" id="badgeCard" role="img" aria-label="ID badge: Ismail Maaji, Game Developer and 3D Artist, Casablanca, Morocco">
+        <div class="badge-top"><b>Ismail<span>.</span></b><span>ID · 2026</span></div>
+        <div class="badge-photo"><img src="Images/badge-photo.png" alt="" draggable="false"></div>
+        <div class="badge-name">Ismail Maaji</div>
+        <div class="badge-role">Game Developer · 3D Artist</div>
+        <div class="badge-foot"><span class="badge-loc">Casablanca · Morocco</span><span class="badge-code"></span></div>
+        <div class="badge-shine"></div>
+      </div>
+      <div class="badge-hint" id="badgeHint">Grab &amp; throw the badge</div>
+    </div>
   </div>
   <div class="hero-scroll"><div class="hs-line"></div>Scroll to explore</div>
 </section>
@@ -664,7 +672,7 @@ const C=document.getElementById('cur'),CO=document.getElementById('curo');
 let mx=0,my=0,ox=0,oy=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;C.style.left=mx+'px';C.style.top=my+'px'});
 (function r(){ox+=(mx-ox)*.1;oy+=(my-oy)*.1;CO.style.left=Math.round(ox)+'px';CO.style.top=Math.round(oy)+'px';requestAnimationFrame(r)})();
-document.querySelectorAll('a,button,.skc,.pj,.ac,.dc,.ec,.soc,.fb,.pill,.hp-wrap,.gal-card').forEach(el=>{
+document.querySelectorAll('a,button,.skc,.pj,.ac,.dc,.ec,.soc,.fb,.pill,.badge-card,.gal-card').forEach(el=>{
   el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
   el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
 });
@@ -882,17 +890,103 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 })();
 </script>
 <script>
+  /* Hanging badge: verlet rope + rigid card you can grab and throw */
   (function(){
-    var video = document.querySelector('.hp-frame video');
-    if(!video) return;
-    window.addEventListener('load', function(){
-      var source = document.createElement('source');
-      source.src = video.dataset.src;
-      source.type = 'video/mp4';
-      video.appendChild(source);
-      video.load();
-      video.play().catch(function(){});
-    }, {once:true});
+    var stage=document.getElementById('badgeStage'),card=document.getElementById('badgeCard');
+    if(!stage||!card) return;
+    var back=document.getElementById('strapBack'),front=document.getElementById('strapFront'),
+        stitch=document.getElementById('strapStitch'),clip=document.getElementById('strapClip'),
+        hint=document.getElementById('badgeHint');
+    var N=12,pts=[],SEG,BL,W,H,ax,ay,drag=null,last=0;
+
+    function setup(){
+      W=stage.clientWidth;H=card.offsetHeight;
+      ax=W/2;ay=0;
+      var pin=document.getElementById('strapPin');
+      if(pin){pin.setAttribute('cx',ax);pin.setAttribute('cy',ay);}
+      SEG=(stage.clientHeight*0.34)/N;   /* strap length */
+      BL=H/2;                            /* clip -> card centre */
+      pts=[];
+      var kick=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1;
+      for(var i=0;i<=N+1;i++){
+        var y=ay+(i<=N?i*SEG:N*SEG+BL),x=ax+(i/N)*30*kick;
+        pts.push({x:x,y:y,px:x-(i/N)*14*kick,py:y});
+      }
+    }
+
+    function step(){
+      var g=0.55,damp=0.985;
+      for(var i=1;i<pts.length;i++){
+        var p=pts[i];
+        if(drag&&i===pts.length-1){p.px=p.x;p.py=p.y;p.x=drag.tx;p.y=drag.ty;continue;}
+        var vx=(p.x-p.px)*damp,vy=(p.y-p.py)*damp;
+        p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+g;
+      }
+      for(var k=0;k<14;k++){
+        pts[0].x=ax;pts[0].y=ay;
+        for(var j=0;j<pts.length-1;j++){
+          var a=pts[j],b=pts[j+1],len=(j===pts.length-2)?BL:SEG;
+          var dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||0.001;
+          var rigid=(j===pts.length-2);
+          if(!rigid&&d<=len) continue;               /* strap can go slack */
+          var diff=(d-len)/d,aFix=(j===0),bFix=(drag&&j+1===pts.length-1);
+          var wa=aFix?0:(bFix?1:0.5),wb=bFix?0:(aFix?1:0.5);
+          a.x+=dx*diff*wa;a.y+=dy*diff*wa;
+          b.x-=dx*diff*wb;b.y-=dy*diff*wb;
+        }
+      }
+    }
+
+    function render(){
+      var top=pts[N],c=pts[N+1];
+      var ang=Math.atan2(c.x-top.x,c.y-top.y);              /* radians from vertical */
+      var vx=c.x-c.px;
+      var tilt=Math.max(-28,Math.min(28,vx*2.2));
+      card.style.transform='translate('+(c.x-card.offsetWidth/2)+'px,'+(c.y-H/2)+'px) perspective(900px) rotate('+(-ang)+'rad) rotateY('+tilt+'deg)';
+      card.style.setProperty('--shine',(50+tilt*2.5)+'%');
+      var d='M'+pts[0].x+' '+pts[0].y;
+      for(var i=1;i<N;i++){
+        var mx=(pts[i].x+pts[i+1].x)/2,my=(pts[i].y+pts[i+1].y)/2;
+        d+=' Q'+pts[i].x+' '+pts[i].y+' '+mx+' '+my;
+      }
+      d+=' L'+top.x+' '+top.y;
+      back.setAttribute('d',d);front.setAttribute('d',d);stitch.setAttribute('d',d);
+      clip.setAttribute('x',top.x-11);clip.setAttribute('y',top.y-12);
+      clip.setAttribute('transform','rotate('+(-ang*180/Math.PI)+' '+top.x+' '+top.y+')');
+    }
+
+    function loop(t){
+      var n=Math.min(3,Math.max(1,Math.round((t-last)/16.7)||1));
+      last=t;
+      for(var i=0;i<n;i++) step();
+      render();
+      requestAnimationFrame(loop);
+    }
+
+    function local(e){var r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+    card.addEventListener('pointerdown',function(e){
+      var p=local(e),c=pts[N+1];
+      drag={ox:c.x-p.x,oy:c.y-p.y,tx:c.x,ty:c.y};
+      card.setPointerCapture(e.pointerId);card.classList.add('drag');
+      if(hint) hint.classList.add('gone');
+      e.preventDefault();
+    });
+    card.addEventListener('pointermove',function(e){
+      if(!drag) return;
+      var p=local(e);
+      var tx=p.x+drag.ox,ty=p.y+drag.oy;
+      var reach=N*SEG+BL,dx=tx-ax,dy=ty-ay,d=Math.hypot(dx,dy);
+      if(d>reach){tx=ax+dx/d*reach;ty=ay+dy/d*reach;}
+      drag.tx=tx;drag.ty=ty;
+    });
+    function release(){if(!drag) return;drag=null;card.classList.remove('drag');}
+    card.addEventListener('pointerup',release);
+    card.addEventListener('pointercancel',release);
+
+    var rt;
+    window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(setup,150);});
+    setup();
+    requestAnimationFrame(function(t){last=t;loop(t);});
   })();
 </script>
 </body>
